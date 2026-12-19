@@ -348,7 +348,7 @@
         <li><strong>İşlem yedeği:</strong> ürün ekleme, silme, fiyat değişikliği, toplu yükleme ve veresiye işlemlerinden kısa süre sonra arka planda ek bir yedek alınır. Art arda yaptığınız değişiklikler tek yedekte birleşir.</li>
         <li><strong>Excel ürün listesi:</strong> ürün listeniz her gün okunabilir bir Excel dosyası olarak da kaydedilir. <strong>📥 Excel Yedek Al</strong> ile istediğiniz an alabilir, <strong>📁 Klasörü Aç</strong> ile görebilirsiniz.</li>
       </ul>
-      <p>Yedekler <strong>AES-256</strong> ile şifrelidir. Bilgisayarınızı başkası alsa bile yedek dosyaları açılamaz.</p>
+      <p>Yedekler <strong>AES-256</strong> ile şifrelidir. Dosyaları açan anahtar (<code>dbkey.bak</code>) da yedek klasöründe durur; bu klasörü kimseyle paylaşmayın.</p>
       <h3>Yedekten geri dönmek</h3>
       <ol>
         <li><strong>Yönetim Paneli → 💾 Yedek</strong> sekmesinde listeden dönmek istediğiniz tarihteki yedeği seçin.</li>
@@ -367,7 +367,8 @@
       <h3>Elektrik kesilirse</h3>
       <p>Program elektrik kesintisi nedeniyle düzgün kapanmadıysa, sonraki açılışta veritabanınızı kontrol edip yeniler. Açılış ekranında <strong>"Verileriniz korunuyor"</strong> yazısını görürseniz programı <strong>kapatmayın</strong>; kayıt miktarına göre birkaç dakika sürebilir. Kesintiden hemen önceki son birkaç saniyede yapılan işlem kaydedilmemiş olabilir, bu yüzden son satışınızı kontrol edin.</p>
       <h3>Bilgisayar değiştirirken</h3>
-      <p>Yeni bilgisayara geçişte verilerinizin taşınması için bize WhatsApp'tan yazın, birlikte yapalım. Yedeklerinizi düzenli olarak bir USB belleğe veya Google Drive klasörüne de kopyalamanızı öneririz.</p>
+      <p>Ürünleriniz, satışlarınız, veresiye defteriniz ve lisansınız yeni bilgisayara birlikte taşınır; yeni kod almanız gerekmez. Yeni bilgisayarda programı açmadan önce bize WhatsApp'tan yazın, birlikte yapalım. Adımlar <a href="https://github.com/EmirhanOzer07/OZR-Pos/blob/main/YEDEK_REHBERI.md" target="_blank" rel="noopener">Yedek ve Kurtarma Rehberi</a>'nde de yazıyor.</p>
+      <p><strong>Yedekler aynı bilgisayarda durur; disk bozulursa onlar da gider.</strong> Bu yüzden <code>MarketPOS\yedek</code> klasörünün tamamını Google Drive ile eşitlemenizi veya düzenli olarak USB belleğe kopyalamanızı öneririz. Normal satışlardan sonra ayrıca yedek alınmaz; satışlar bir sonraki yedeğe girer.</p>
     </section>
 
     <!-- 13 -->
