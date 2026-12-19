@@ -345,22 +345,27 @@
       <p>Yedeklemeyi hatırlamanız gerekmez, program kendisi yapar:</p>
       <ul>
         <li><strong>Günlük yedek:</strong> tüm veritabanının her gün bir şifreli yedeği alınır. Bilgisayar gece kapalı veya uykudaysa, açıldığında telafi edilir. Son 30 günün yedeği saklanır.</li>
-        <li><strong>İşlem yedeği:</strong> ürün ekleme, silme, fiyat değişikliği, toplu yükleme ve veresiye işlemlerinden hemen sonra ek bir yedek alınır.</li>
+        <li><strong>İşlem yedeği:</strong> ürün ekleme, silme, fiyat değişikliği, toplu yükleme ve veresiye işlemlerinden kısa süre sonra arka planda ek bir yedek alınır. Art arda yaptığınız değişiklikler tek yedekte birleşir.</li>
         <li><strong>Excel ürün listesi:</strong> ürün listeniz her gün okunabilir bir Excel dosyası olarak da kaydedilir. <strong>📥 Excel Yedek Al</strong> ile istediğiniz an alabilir, <strong>📁 Klasörü Aç</strong> ile görebilirsiniz.</li>
       </ul>
       <p>Yedekler <strong>AES-256</strong> ile şifrelidir. Bilgisayarınızı başkası alsa bile yedek dosyaları açılamaz.</p>
       <h3>Yedekten geri dönmek</h3>
       <ol>
         <li><strong>Yönetim Paneli → 💾 Yedek</strong> sekmesinde listeden dönmek istediğiniz tarihteki yedeği seçin.</li>
-        <li><strong>↩ Geri Yükle</strong>'ye basıp onaylayın. Program kapanır.</li>
+        <li><strong>↩ Geri Yükle</strong>'ye basıp onaylayın. Kısa bir hazırlıktan sonra program kendiliğinden kapanır.</li>
         <li>Programı <strong>yeniden açın</strong>. Geri yükleme açılışta tamamlanır ve sonucu ekranda bir mesajla gösterilir.</li>
       </ol>
       <div class="kutu kutu-ipucu">
         <p>💡 Geri yükleme başlamadan önce mevcut verinizin yedeği otomatik alınır ve listede <strong>"geri yukleme oncesi"</strong> adıyla görünür. Yanlış tarihi seçtiyseniz bu yedekle eski halinize dönebilirsiniz. İşlem yarıda kalırsa (örneğin elektrik kesilirse) program bir sonraki açılışta verinizi eski haline döndürür.</p>
       </div>
       <div class="kutu kutu-dikkat">
+        <p>⚠ Geri yükleme programı <strong>yedeğin alındığı ana</strong> döndürür. O andan sonraki satışlar, veresiye kayıtları ve ürün değişiklikleri de geri alınır.</p>
+      </div>
+      <div class="kutu kutu-dikkat">
         <p>⚠ Yedek ZIP dosyalarını Windows'ta çift tıklayarak açmaya çalışırsanız "geçersiz" uyarısı alırsınız. Bu <strong>normaldir</strong>: dosyalar şifrelidir ve yalnızca OZR POS açabilir.</p>
       </div>
+      <h3>Elektrik kesilirse</h3>
+      <p>Program elektrik kesintisi nedeniyle düzgün kapanmadıysa, sonraki açılışta veritabanınızı kontrol edip yeniler. Açılış ekranında <strong>"Verileriniz korunuyor"</strong> yazısını görürseniz programı <strong>kapatmayın</strong>; kayıt miktarına göre birkaç dakika sürebilir. Kesintiden hemen önceki son birkaç saniyede yapılan işlem kaydedilmemiş olabilir, bu yüzden son satışınızı kontrol edin.</p>
       <h3>Bilgisayar değiştirirken</h3>
       <p>Yeni bilgisayara geçişte verilerinizin taşınması için bize WhatsApp'tan yazın, birlikte yapalım. Yedeklerinizi düzenli olarak bir USB belleğe veya Google Drive klasörüne de kopyalamanızı öneririz.</p>
     </section>
