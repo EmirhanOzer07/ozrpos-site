@@ -280,12 +280,12 @@
       <p class="gorsel-alti">Yönetim Paneli → Ürünler</p>
       <h3>Tek tek ürün eklemek</h3>
       <p><strong>Yönetim Paneli → 📦 Ürünler → ➕ Ürün Ekle</strong>. Barkodu okutun, ürün adını ve satış fiyatını yazın. Listede ürün adı veya barkodla arayabilir, ürünleri <strong>✏ Düzenle</strong> ve <strong>🗑 Sil</strong> ile yönetebilirsiniz.</p>
-      <h3>Excel / CSV listesinden toplu yükleme</h3>
+      <h3>Ürün listesini toplu yükleme (CSV)</h3>
       <p>Eski programınızdan veya toptancınızdan aldığınız ürün listesini tek seferde yükleyebilirsiniz: <strong>📋 CSV / TXT Yükle</strong>.</p>
       <ul>
-        <li>Excel'de <strong>Farklı Kaydet</strong> ile <strong>CSV</strong> veya <strong>Metin (Sekmeyle ayrılmış)</strong> seçmeniz yeterli. Türkçe karakterler (ğ, ş, İ…) hangi CSV türünü seçerseniz seçin doğru okunur; noktalı virgül (;), virgül (,) ve sekme ayraçlarının hepsi desteklenir.</li>
+        <li>Excel'de <strong>Farklı Kaydet</strong> ile <strong>CSV</strong> veya <strong>Metin (Sekmeyle ayrılmış)</strong> seçmeniz yeterli. Türkçe karakterler (ğ, ş, İ…) hangi CSV türünü seçerseniz seçin doğru okunur; noktalı virgül (;), virgül (,) ve sekme ayraçlarının hepsi desteklenir. Excel dosyasının yalnız adını <code>.csv</code> yapmak yetmez; program bunu fark eder ve Farklı Kaydet yapmanızı söyler.</li>
         <li>Program <strong>Barkod</strong>, <strong>Ürün Adı</strong> ve <strong>Fiyat</strong> sütunlarını başlık adından kendisi bulur. "Satış Fiyatı" ile "Alış Fiyatı" yan yanaysa satış fiyatını seçer.</li>
-        <li>Başlık satırı yoksa ya da başlıklar tanınmazsa sıralama <code>Barkod;İsim;Fiyat</code> kabul edilir.</li>
+        <li>Başlık satırının üstünde market adı veya tarih gibi satırlar olabilir; program başlığı kendisi bulur. Başlık satırı yoksa ya da başlıklar tanınmazsa sıralama <code>Barkod;İsim;Fiyat</code> kabul edilir.</li>
         <li>Fiyatlar <code>12,50</code> · <code>1.250,00</code> · <code>12,50 TL</code> · <code>₺12,50</code> gibi yazılabilir. <code>1.250</code> gibi binlik mi ondalık mı olduğu belli olmayan bir fiyat tahminle yüklenmez; o satır size gösterilir.</li>
         <li>Bir dosyada en fazla 10.000 ürün yüklenir. Daha büyük listeleri parçalara bölün.</li>
       </ul>
@@ -300,11 +300,14 @@
       </div>
       <p class="gorsel-alti">Örnek dosya düzeni</p>
       <div class="kutu kutu-ipucu">
-        <p>💡 Excel uzun barkodları sayı sanıp <code>8,69E+12</code> gibi gösterebilir. Böyle bir satır yüklenmez ve size bildirilir. Excel'de barkod sütununu seçip biçimini <strong>Metin</strong> yapın, dosyayı yeniden kaydedin.</p>
+        <p>💡 Şu satırlar yüklenmez, size gösterilir: fiyatı <strong>0</strong> olanlar, fiyatı 1.000.000 TL ve üzeri olanlar (fiyat sütununda barkod olabilir), barkod yerine "YOK", "YENİ ÜRÜN" gibi yazı bulunanlar ve barkodu boş olanlar.</p>
+      </div>
+      <div class="kutu kutu-dikkat">
+        <p>⚠ Excel bazen dosyayı CSV'ye çevirirken uzun barkodları bozar (ör. <code>8,69E+12</code>). Bu satırlar yüklenmez. Barkodları kendiniz düzeltmeye çalışmayın: asıl Excel dosyanızı WhatsApp'tan bize gönderin, size yüklemeye hazır dosyayı gönderelim.</p>
       </div>
       <div class="kutu kutu-guven">
         <p>✓ Yüklenen listedeki bir barkod sistemde <strong>farklı ad veya fiyatla</strong> zaten varsa, ya da aynı dosyada aynı barkod iki farklı şekilde geçiyorsa program her birini size tek tek sorar. Hiçbir ürün habersizce ezilmez.</p>
-        <p>✓ Okunamayan satırlar atlanır ve yükleme sonunda <strong>satır numarasıyla</strong> listelenir; geri kalan ürünler normal şekilde yüklenir.</p>
+        <p>✓ Hiçbir satır sessizce kaybolmaz: her satır ya yüklenir ya da sebebiyle gösterilir. Yüklenmeyen veya kontrol etmeniz gereken satır varsa <strong>Masaüstüne "OZR Yükleme Raporu" adlı bir Excel dosyası</strong> kaydedilir. Raporda her satırın Excel'deki satır numarası, sebebi ve ne yapmanız gerektiği yazar; sonuç penceresindeki <strong>📄 Raporu Aç</strong> ile hemen açabilirsiniz. Geri kalan ürünler normal şekilde yüklenir.</p>
       </div>
     </section>
 
@@ -394,7 +397,7 @@
             <tr><td>"Barkod bulunamadı" uyarısı</td><td>Ürün sistemde kayıtlı değil. Barkod <strong>⚠ Bulunamayan</strong> listesine yazıldı. Yönetici olarak ürünü <a href="#urunler">Ürünler</a> sekmesinden ekleyin.</td></tr>
             <tr><td>Fiş çıkmıyor</td><td>Yazıcı sekmesinde yazıcının seçili ve "Fiş yazdırmayı etkinleştir"in işaretli olduğunu kontrol edin, <strong>Test Fişi Bas</strong> deyin. Yazıcının açık, kağıdının takılı olduğundan emin olun.</td></tr>
             <tr><td>"OZR POS zaten açık" mesajı</td><td>Program zaten çalışıyor. Açık pencereyi görev çubuğundan seçin. Program açılırken birkaç saniye bekleyin; simgeye tekrar tıklamanıza gerek yok.</td></tr>
-            <tr><td>CSV yüklemesinde bazı satırlar atlandı</td><td>Sonuç penceresinde satır numarası ve sebebi yazar (ör. barkod Excel'de bilimsel sayıya dönüşmüş, fiyat belirsiz). Excel'de o satırları düzeltip dosyayı yeniden yükleyin; daha önce aynen yüklenmiş ürünler tekrar eklenmez.</td></tr>
+            <tr><td>CSV yüklemesinde bazı satırlar yüklenmedi</td><td>Masaüstündeki "OZR Yükleme Raporu" Excel dosyasını açın: her satırın sebebi ve ne yapmanız gerektiği yazar (ör. fiyat 0, fiyat belirsiz). O satırları Excel'de düzeltip dosyayı yeniden yükleyin; daha önce aynen yüklenmiş ürünler tekrar eklenmez. Barkodu Excel'in bozduğu satırlar için asıl Excel dosyanızı bize gönderin.</td></tr>
             <tr><td>Güncelleme yapılamıyor</td><td>Program "Program Files" içindeyse <code>OZRPos</code> klasörünü <code>C:\OZRPos</code> gibi bir yere taşıyın.</td></tr>
             <tr><td>Bağlantı göstergesi kırmızı</td><td>İnternet yok. Satış, ürün ve raporlar çalışmaya devam eder; internet gelince lisans kontrolü kendiliğinden yapılır.</td></tr>
             <tr><td>"Oturum süresi doldu"</td><td>Güvenlik için 7 günde bir yeniden giriş istenir. Tamamlanmış satışlarınız kayıtlıdır, kaybolmaz. Kasaya okuttuğunuz ürünler de silinmez; giriş yaptıktan sonra kaldığınız yerden devam edersiniz.</td></tr>
