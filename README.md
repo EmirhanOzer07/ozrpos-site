@@ -5,7 +5,9 @@
 - Tamamen statik: HTML + CSS + vanilla JS, framework yok, çerez yok.
 - Yayın: GitHub Pages (main branch, root).
 - En son sürüm bilgisi ve indirme linki GitHub Releases API'den dinamik çekilir — release çıkınca sitede güncelleme gerekmez.
-- İletişim ayarları (WhatsApp numarası, e-posta) tek yerden: `assets/js/main.js` başındaki sabitler.
+- WhatsApp, telefon ve e-posta bağlantıları doğrudan HTML dosyalarında yazılıdır; değişirse bütün `.html` dosyalarında aratıp değiştirin.
+- Üst menü ve alt bölüm her sayfada aynıdır; birinde değişiklik yapınca diğerlerine de uygulayın.
+- Ekran görüntüleri `assets/img` altında WebP, sosyal medya önizlemesi `paylasim.jpg`.
 
 ## Yerelde önizleme
 
